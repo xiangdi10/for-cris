@@ -1,0 +1,192 @@
+:root{
+  --bg1:#fff1f7;
+  --bg2:#ffe4f0;
+  --card:#ffffff;
+  --text:#1f2937;
+  --muted:#6b7280;
+
+  --pink:#ff6fb1;
+  --pink2:#ffb3d6;
+  --yes:#22c55e;
+  --no:#ff4d6d;
+}
+
+*{ box-sizing:border-box; }
+
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:24px;
+  background: radial-gradient(circle at top, #ffe4f0, #fff1f7);
+  overflow:hidden;
+  
+    font-family: "Fredoka", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+
+/* Scene holds BOTH kirbies */
+.scene{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:40px;              /* space between kirbies and card */
+}
+.scene::before{
+  content:"";
+  position:absolute;
+left:-420px;
+  top:50%;
+  width:340px;
+  height:340px;
+
+  background-image:url("kirby1.png");
+  background-size:contain;
+  background-repeat:no-repeat;
+
+  transform: translateY(-50%);
+  animation: floatLeft 3.5s ease-in-out infinite;
+  filter: drop-shadow(0 20px 30px rgba(255, 111, 177, 0.4));
+  pointer-events:none;
+}
+
+.scene::after{
+  content:"";
+  position:absolute;
+
+  top:50%;
+width:320px;
+height:320px;
+right:-340px;
+
+  background-image:url("kirby2.png");
+  background-size:contain;
+  background-repeat:no-repeat;
+
+  transform: translateY(-50%);
+  animation: floatRight 4s ease-in-out infinite;
+  filter: drop-shadow(0 20px 30px rgba(255, 111, 177, 0.35));
+  pointer-events:none;
+}
+
+.kirby{
+  width:320px;
+  height:auto;
+  filter: drop-shadow(0 20px 30px rgba(255, 111, 177, 0.35));
+  pointer-events:none;
+  animation: floaty 3.5s ease-in-out infinite;
+}
+
+.kirby-right{
+  width:260px;           /* smaller one */
+  animation-duration: 4s;
+    transform: scaleX(-1);
+	  animation: floatyRight 4s ease-in-out infinite;
+}
+@keyframes floatyRight{
+  0%   { transform: scaleX(-1) translateY(0px); }
+  50%  { transform: scaleX(-1) translateY(-14px); }
+  100% { transform: scaleX(-1) translateY(0px); }
+}
+
+@keyframes floaty{
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-14px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Card */
+.card{
+  position: relative;
+  width:min(560px, 100%);
+  background:var(--card);
+  border-radius:28px;
+  padding:30px;
+  text-align:center;
+  box-shadow: 0 18px 50px rgba(255, 111, 177, 0.22);
+  border: 2px solid rgba(255, 179, 214, 0.55);
+  overflow: hidden;
+}
+
+/* Pink glow top-right corner */
+.card::before{
+  content:"";
+  position:absolute;
+  inset:-120px -120px auto auto;
+  width:260px;
+  height:260px;
+  background: radial-gradient(circle at center, rgba(255,179,214,.55), transparent 70%);
+  transform: rotate(15deg);
+}
+
+/* Text */
+h1{
+  margin: 10px 0 6px;
+  font-size: clamp(26px, 4vw, 38px);
+  letter-spacing: 0.2px;
+}
+
+#sub{
+  margin:0 0 16px;
+  color:var(--muted);
+  font-size: 16px;
+}
+
+/* Playground */
+.playground{
+  position: relative;
+  width: 100%;
+  height: 150px;
+  margin-top: 10px;
+}
+
+/* Buttons */
+button{
+  border:none;
+  padding:14px 18px;
+  border-radius:18px;
+  font-weight:700;
+  font-size:16px;
+  cursor:pointer;
+  transition: transform .12s ease, filter .12s ease, box-shadow .12s ease;
+  box-shadow: 0 10px 18px rgba(0,0,0,0.08);
+}
+
+button:active{ transform: scale(0.98); }
+button:hover{ filter: brightness(1.02); }
+
+
+/* Yes */
+#yesBtn{
+  position:absolute;
+  left:50%;
+  top:18px;
+  transform: translateX(-50%);
+  z-index: 6;
+  background: linear-gradient(135deg, #34d399, #22c55e);
+  color:white;
+}
+
+/* No */
+#noBtn{
+  position:absolute;
+  left:60%;
+  top:88px;
+  z-index: 5;
+  background: linear-gradient(135deg, #ff6b8a, #ff4d6d);
+  color:white;
+}
+
+.hint{
+  margin:16px 0 0;
+  font-size:13px;
+  color:var(--muted);
+}
+
+.footer{
+  margin:10px 0 0;
+  font-size:12px;
+  color:rgba(107,114,128,0.85);
+}
